@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Estética Avançada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === VARIÁVEIS E RESET === */
+        :root {
+            --bg-light: #FDFBF7; 
+            --bg-card: #FFFFFF;
+            --gold-primary: #C5A059; 
+            --gold-dark: #8B6533; 
+            --text-dark: #2C2C2C;
+            --text-muted: #666666;
+            --shadow-soft: 0 15px 35px rgba(197, 160, 89, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* === BOTÕES === */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: #FFF; padding: 14px 35px; border-radius: 50px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;
+            transition: all 0.4s ease; display: inline-block; border: none; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3); text-align: center;
+        }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(197, 160, 89, 0.5); }
+
+        /* === WHATSAPP FLUTUANTE === */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse-wa 2s infinite;
+        }
+        .whatsapp-float:hover { background-color: #128C7E; transform: scale(1.1); }
+        
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* === NAVEGAÇÃO === */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: rgba(253, 251, 247, 0.95); backdrop-filter: blur(10px);
+            position: fixed; width: 100%; top: 0; z-index: 999; border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .logo {
+            font-size: 2rem; font-weight: 700; font-family: 'Playfair Display', serif;
+            background: linear-gradient(to right, var(--gold-primary), var(--gold-dark));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px;
+        }
+        nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
+        nav ul li a { font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--gold-primary); }
+
+        /* === HERO === */
+        .hero {
+            height: 100vh; display: flex; align-items: center; padding: 0 5%;
+            background: linear-gradient(to right, rgba(253, 251, 247, 0.95) 40%, rgba(253, 251, 247, 0.4)), url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+        }
+        .hero-content { max-width: 650px; margin-top: 50px; }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; color: var(--gold-dark); }
+        .hero p { font-size: 1.1rem; margin-bottom: 35px; line-height: 1.8; color: var(--text-muted); }
+
+        /* === FAIXA === */
+        .marquee-container { background-color: var(--gold-dark); color: #FFF; padding: 18px 0; overflow: hidden; white-space: nowrap; font-weight: 600; letter-spacing: 2px; }
+        .marquee-content { display: inline-block; animation: marquee 25s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* === TÍTULOS DE SEÇÃO === */
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-title { color: var(--gold-dark); font-size: 2.8rem; margin-bottom: 15px; }
+        .section-subtitle { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* === SOBRE NÓS === */
+        .about { padding: 100px 5%; display: flex; gap: 50px; align-items: center; justify-content: center; max-width: 1200px; margin: 0 auto; }
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 2.8rem; color: var(--gold-dark); margin-bottom: 20px; }
+        .about-text p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 15px; }
+        .about-image { flex: 1; position: relative; }
+        .about-image img { width: 100%; border-radius: 20px; box-shadow: var(--shadow-soft); }
+        .about-image::before {
+            content: ''; position: absolute; top: -20px; left: -20px; width: 100px; height: 100px;
+            border-top: 3px solid var(--gold-primary); border-left: 3px solid var(--gold-primary); border-radius: 20px 0 0 0;
+        }
+
+        /* === SERVIÇOS === */
+        .services { padding: 100px 5%; text-align: center; background-color: #FFF; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .service-card {
+            background: var(--bg-card); border-radius: 24px; padding: 40px 30px;
+            border: 1px solid rgba(197, 160, 89, 0.2); box-shadow: var(--shadow-soft); transition: all 0.4s;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--gold-primary); }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--gold-dark); }
+        .service-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* === GALERIA DE RESULTADOS (NOVO) === */
+        .gallery { padding: 100px 5%; background-color: var(--bg-light); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .gallery-item { position: relative; border-radius: 15px; overflow: hidden; height: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: #fff;
+            opacity: 0; transition: opacity 0.3s; display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay h4 { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; margin-bottom: 5px; color: var(--gold-primary); }
+
+        /* === AVALIAÇÕES (NOVO) === */
+        .testimonials { padding: 100px 5%; background-color: #FFF; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .test-card { background: var(--bg-light); padding: 40px; border-radius: 20px; border: 1px solid rgba(197, 160, 89, 0.1); position: relative; }
+        .stars { color: var(--gold-primary); margin-bottom: 15px; font-size: 1.2rem; }
+        .test-card p { font-style: italic; margin-bottom: 20px; color: var(--text-dark); line-height: 1.7; }
+        .test-author { display: flex; align-items: center; gap: 15px; }
+        .test-author img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .test-author h4 { font-size: 0.95rem; color: var(--gold-dark); text-transform: uppercase; font-family: 'Montserrat', sans-serif;}
+        .test-author span { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* === FAQ / PERGUNTAS FREQUENTES (NOVO) === */
+        .faq { padding: 80px 5%; background-color: var(--bg-light); }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        details { background: #FFF; border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(197, 160, 89, 0.2); overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        summary { padding: 25px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--gold-dark); }
+        summary::-webkit-details-marker { display: none; }
+        summary:after { content: '+'; font-size: 1.5rem; transition: transform 0.3s; }
+        details[open] summary:after { transform: rotate(45deg); }
+        .faq-content { padding: 0 25px 25px; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px; margin-top: -5px; }
+
+        /* === RODAPÉ (CONTATO + MAPA) === */
+        footer { background-color: #272727; padding: 80px 5% 30px; color: #E0E0E0; }
+        .footer-layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 60px; max-width: 1100px; margin: 0 auto 60px; }
+        .footer-info { flex: 1; min-width: 300px; max-width: 450px; }
+        .footer-info h2 { font-size: 2.5rem; color: var(--gold-primary); margin-bottom: 30px; font-weight: 600; }
+        .footer-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px; font-size: 0.95rem; line-height: 1.5; color: #CFCFCF; }
+        .footer-item i { color: #8f6e4a; font-size: 1.2rem; margin-top: 3px; }
+        .btn-footer { background: linear-gradient(135deg, #c39a5c, #a87f43); color: #fff; padding: 16px 35px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; display: inline-block; margin-top: 15px; transition: all 0.3s; }
+        .btn-footer:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(195, 154, 92, 0.3); }
+        .footer-map { flex: 1; min-width: 300px; max-width: 550px; height: 320px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 4px solid #333; }
+        .footer-map iframe { width: 100%; height: 100%; border: none; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 25px; font-size: 0.85rem; color: #777; }
+
+        @media (max-width: 900px) {
+            .about { flex-direction: column; }
+            .footer-layout { flex-direction: column; text-align: center; }
+            .footer-item { justify-content: center; text-align: left; }
+            .footer-info { max-width: 100%; }
+            .footer-map { width: 100%; max-width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero { text-align: center; background: linear-gradient(rgba(253, 251, 247, 0.9), rgba(253, 251, 247, 0.9)), url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; }
+            nav ul { display: none; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/message/6MMPFY6T3DHXL1" class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <div class="logo">AURORA</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#resultados">Resultados</a></li>
+                <li><a href="#depoimentos">Avaliações</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="https://wa.me/message/6MMPFY6T3DHXL1" class="btn-gold" target="_blank">Agendar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>A Beleza da sua Experiência</h1>
+            <p>Estética avançada e harmonização com protocolos exclusivos. Realce sua melhor versão em um ambiente sofisticado e focado inteiramente nos seus resultados.</p>
+            <a href="https://wa.me/message/6MMPFY6T3DHXL1" class="btn-gold" target="_blank">Agendar Consulta Avaliativa</a>
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            ✦ MAIS DE 5 MIL VIDAS TRANSFORMADAS ✦ PROTOCOLOS EXCLUSIVOS ✦ @auroraestetica2026 ✦ ESTÉTICA AVANÇADA ✦ HARMONIZAÇÃO FACIAL ✦ MAIS DE 5 MIL VIDAS TRANSFORMADAS ✦
+        </div>
+    </div>
+
+    <section id="sobre" class="about">
+        <div class="about-text">
+            <h2>Nossa Essência</h2>
+            <p>A Aurora Estética Avançada nasceu do desejo de unir ciência, tecnologia de ponta e um olhar humanizado para o cuidado com a autoimagem.</p>
+            <p>Com profissionais altamente qualificados e a marca de mais de 5.000 vidas transformadas, nosso compromisso vai além da estética: entregamos <strong>Experiência e Resultado</strong>. Cada protocolo é desenvolvido de forma exclusiva, respeitando a sua individualidade e realçando o que você tem de melhor.</p>
+        </div>
+        <div class="about-image">
+            <img src="../AURORA ESTETICA/aurora.png" alt="Profissional realizando procedimento na Aurora Estética">
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <div class="section-header">
+            <h2 class="section-title">Protocolos de Excelência</h2>
+            <p class="section-subtitle">Tratamentos personalizados para as suas necessidades</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Facial Avançado</h3>
+                <p>Rejuvenescimento profundo, aplicação de fios de sustentação e limpeza de pele premium.</p>
+            </div>
+            <div class="service-card">
+                <h3>Harmonização</h3>
+                <p>Equilíbrio e contorno com Ácido Hialurônico, Botox e Bioestimuladores de colágeno.</p>
+            </div>
+            <div class="service-card">
+                <h3>Modelagem Corporal</h3>
+                <p>Drenagem linfática, lipo sem cortes e aplicação de enzimas focadas em contorno.</p>
+            </div>
+            <div class="service-card">
+                <h3>Laser de Ponta</h3>
+                <p>Tecnologia de última geração para depilação definitiva e tratamentos contra manchas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="resultados" class="gallery">
+        <div class="section-header">
+            <h2 class="section-title">Resultados Reais</h2>
+            <p class="section-subtitle">Transformações que elevam a autoestima (Deslize e inspire-se)</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Resultado Facial">
+                <div class="gallery-overlay">
+                    <h4>Harmonização Facial</h4>
+                    <p>Contorno e naturalidade</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Resultado Pele">
+                <div class="gallery-overlay">
+                    <h4>Pele Renovada</h4>
+                    <p>Limpeza de pele premium e Laser</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Resultado Corporal">
+                <div class="gallery-overlay">
+                    <h4>Modelagem Corporal</h4>
+                    <p>Redução de medidas e contorno</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Procedimento">
+                <div class="gallery-overlay">
+                    <h4>Experiência Aurora</h4>
+                    <p>Cuidado em cada detalhe</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="testimonials">
+        <div class="section-header">
+            <h2 class="section-title">O que nossas clientes dizem</h2>
+            <p class="section-subtitle">A confiança de quem já transformou sua beleza conosco</p>
+        </div>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p>"O nível de detalhe e cuidado da equipe é surreal. O resultado da minha harmonização ficou super natural, exatamente como eu queria. Recomendo de olhos fechados!"</p>
+                <div class="test-author">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto Cliente">
+                    <div>
+                        <h4>Juliana Martins</h4>
+                        <span>Harmonização Facial</span>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p>"Fiz o protocolo corporal e os resultados apareceram muito rápido. A clínica é linda, impecável na limpeza e o atendimento faz você se sentir única."</p>
+                <div class="test-author">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto Cliente">
+                    <div>
+                        <h4>Camila Ribeiro</h4>
+                        <span>Modelagem Corporal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p>"Ambiente de extremo bom gosto e profissionais que realmente explicam tudo. Transmitem muita segurança antes de qualquer procedimento de laser."</p>
+                <div class="test-author">
+                    <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Foto Cliente">
+                    <div>
+                        <h4>Amanda Costa</h4>
+                        <span>Laser de Ponta</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="section-header">
+            <h2 class="section-title">Dúvidas Frequentes</h2>
+            <p class="section-subtitle">Tudo o que você precisa saber antes de agendar</p>
+        </div>
+        <div class="faq-container">
+            <details>
+                <summary>Os procedimentos de Harmonização Facial doem?</summary>
+                <div class="faq-content">
+                    Trabalhamos com anestésicos tópicos de alta qualidade e técnicas minimamente invasivas para garantir o máximo de conforto durante todo o seu procedimento. A maioria de nossas clientes relata apenas um leve desconforto suportável.
+                </div>
+            </details>
+            <details>
+                <summary>Quanto tempo duram os resultados do Botox e Ácido Hialurônico?</summary>
+                <div class="faq-content">
+                    O tempo varia de acordo com o organismo de cada paciente, mas em média, a toxina botulínica (Botox) dura entre 4 a 6 meses. Já os preenchedores com Ácido Hialurônico podem durar de 8 a 18 meses, dependendo da área aplicada e da densidade do produto.
+                </div>
+            </details>
+            <details>
+                <summary>Como funciona a avaliação?</summary>
+                <div class="faq-content">
+                    Nossa avaliação é um momento de conexão. Faremos uma análise minuciosa da sua queixa, anatomia e estrutura da pele. A partir disso, montamos um protocolo 100% individualizado para entregar o melhor resultado para o seu caso.
+                </div>
+            </details>
+            <details>
+                <summary>Quais são as formas de pagamento aceitas?</summary>
+                <div class="faq-content">
+                    Aceitamos PIX, dinheiro e cartões de crédito, com opções de parcelamento exclusivas para facilitar seu acesso aos nossos protocolos de excelência. Consulte nossa equipe via WhatsApp para detalhes.
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-layout">
+            
+            <div class="footer-info">
+                <h2>Aurora Estética</h2>
+                
+                <div class="footer-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>Av. Sen. Teotônio Vilela, 810<br>Cidade Dutra, São Paulo - SP, 04801-000</div>
+                </div>
+                
+                <div class="footer-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>(11) 98993-3539</div>
+                </div>
+                
+                <div class="footer-item">
+                    <i class="fa-regular fa-clock"></i>
+                    <div>Segunda a Sábado: 08:00 às 16:00</div>
+                </div>
+
+                <a href="https://wa.me/message/6MMPFY6T3DHXL1" class="btn-footer" target="_blank">CONTATO VIA WHATSAPP</a>
+            </div>
+
+            <div class="footer-map">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3653.649174170566!2d-46.70295878440742!3d-23.714774684606775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce4f3d2f9d150b%3A0xc34a81b37f48e246!2sAv.%20Senador%20Teot%C3%B4nio%20Vilela%2C%20810%20-%20Cidade%20Dutra%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2004801-000!5e0!3m2!1spt-BR!2sbr!4v1682345678901!5m2!1spt-BR!2sbr" 
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+        
+        <div class="footer-bottom">
+            © 2026 Aurora Estética Avançada. Todos os direitos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>
